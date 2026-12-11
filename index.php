@@ -1,3 +1,18 @@
+<?php
+// Google Maps API key, kept out of this repo and out of the web root.
+// Read from (in order of priority):
+//   1. The GOOGLE_MAPS_API_KEY environment variable, if the server sets one
+//   2. secrets/barbershop-bar.env in the folder ABOVE the web root
+//      (on Namecheap: /home/<you>/secrets/barbershop-bar.env)
+$googleMapsApiKey = getenv('GOOGLE_MAPS_API_KEY') ?: '';
+if ($googleMapsApiKey === '') {
+    $secretsFile = dirname($_SERVER['DOCUMENT_ROOT']) . '/secrets/barbershop-bar.env';
+    if (is_readable($secretsFile)) {
+        $secrets = parse_ini_file($secretsFile, false, INI_SCANNER_RAW);
+        $googleMapsApiKey = trim($secrets['GOOGLE_MAPS_API_KEY'] ?? '', " \"'");
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -213,7 +228,7 @@
 
                             </script>
                             <script async defer
-                                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SM9GDsAP59A1FUN-cOtnXV29nb4heTk&callback=initMap">
+                                src="https://maps.googleapis.com/maps/api/js?key=<?= htmlspecialchars(rawurlencode($googleMapsApiKey)) ?>&callback=initMap">
                                 </script>
 
                         </div>
