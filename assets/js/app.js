@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuBtn = document.querySelector('.menu-btn');
     const closeBtn = document.querySelector('.close-btn');
     const navLinks = document.querySelectorAll('.onpage-nav');
+    // #bubbles was removed from the page in the intro slider rework; guarded with ?. below
     const animationEl = document.getElementById('bubbles');
     const headerEl = document.getElementById('main-header');
     const sideMenu = document.getElementById('side-menu');
@@ -24,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.scrollY >= 770) {
         menuBtn.classList.add('menu-dark');
         headerEl.classList.add('scroll-bg');
-        animationEl.classList.add('d-none');
+        animationEl?.classList.add('d-none');
     }
 
     // Header changes on scroll position
@@ -33,12 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (window.scrollY <= 770) {
             menuBtn.classList.remove('menu-dark');
             headerEl.classList.remove('scroll-bg');
-            animationEl.classList.remove('d-none');
+            animationEl?.classList.remove('d-none');
         }
         if (window.scrollY >= 770) {
             menuBtn.classList.add('menu-dark');
             headerEl.classList.add('scroll-bg');
-            animationEl.classList.add('d-none');
+            animationEl?.classList.add('d-none');
         }
     })
 
